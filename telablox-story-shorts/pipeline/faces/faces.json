@@ -1,0 +1,66 @@
+{
+ "neutral": {
+  "decal_id": 977824136,
+  "transparent_frac": 0.94
+ },
+ "blank": {
+  "decal_id": 2191089610,
+  "transparent_frac": 0.94
+ },
+ "worried": {
+  "decal_id": 1909604563,
+  "transparent_frac": 0.95
+ },
+ "terrified": {
+  "decal_id": 1984439194,
+  "transparent_frac": 0.91
+ },
+ "crying": {
+  "decal_id": 1912596064,
+  "transparent_frac": 0.85
+ },
+ "shocked": {
+  "decal_id": 1537156027,
+  "transparent_frac": 0.93
+ },
+ "laughcry": {
+  "decal_id": 2656596375,
+  "transparent_frac": 0.88
+ },
+ "laughbig": {
+  "decal_id": 1918142365,
+  "transparent_frac": 0.93
+ },
+ "holding": {
+  "decal_id": 1856059280,
+  "transparent_frac": 0.92
+ },
+ "twitch": {
+  "decal_id": 1909603557,
+  "transparent_frac": 0.93
+ },
+ "stern": {
+  "decal_id": 2312793950,
+  "transparent_frac": 0.96
+ },
+ "smile": {
+  "decal_id": 2536856060,
+  "transparent_frac": 0.95
+ },
+ "talk": {
+  "decal_id": 977825874,
+  "transparent_frac": 0.94
+ },
+ "tremble": {
+  "decal_id": 1803521579,
+  "transparent_frac": 0.96
+ },
+ "squint": {
+  "decal_id": 1918146563,
+  "transparent_frac": 0.97
+ },
+ "evilgrin": {
+  "decal_id": 1822114137,
+  "transparent_frac": 0.82
+ }
+}
