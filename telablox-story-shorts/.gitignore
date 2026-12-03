@@ -1,0 +1,28 @@
+# fetched on demand (owned by Roblox / face artists / SFX sites) - see docs/ROBLOX_ASSETS.md
+pipeline/rbx/raw/
+pipeline/rbx/out/
+pipeline/faces/set/
+pipeline/faces/pool/
+pipeline/faces/pool_sheet.jpg
+pipeline/blender/tex/*_armL.png
+pipeline/blender/tex/*_armR.png
+pipeline/blender/tex/*_legL.png
+pipeline/blender/tex/*_legR.png
+pipeline/blender/tex/*_torso.png
+pipeline/blender/tex/faces_atlas.png
+pipeline/sfx/
+# the user's recording and its derived files
+pipeline/audio/
+# renders, scenes, tests, outputs
+pipeline/frames*/
+pipeline/test/
+pipeline/blender/*.blend
+pipeline/blender/*.blend1
+pipeline/*.mp4
+pipeline/*.jpg
+pipeline/subs.ass
+stories/
+*.mp4
+*.mp3
+*.wav
+pipeline/blender/cuts*.txt

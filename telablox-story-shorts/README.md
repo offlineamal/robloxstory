@@ -2,7 +2,11 @@
 
 This kit makes vertical **"In this town..."** Roblox horror and comedy Shorts. It does the script, the R6 Blender animation, original music, meme SFX, one-word captions, a seamless loop and the thumbnail. Everything runs from the command line.
 
-The reference episode is **The Last Laugh** (76.5 s). Its full script, shot plan, timings and thumbnail are in `examples/the_last_laugh/`.
+Reference episodes:
+- **The Last Laugh** (horror, 76.5 s): `examples/the_last_laugh/`.
+- **Coke Town** (comedy / meme, 86.5 s, 13 characters): `examples/coke_town/`, scene code in `pipeline/blender/coke_*.py`.
+
+Each has the full script, shot plan, word timings and thumbnail.
 
 ## Use it with Claude (the easy way)
 1. Clone this repo and open the folder in Claude Code (desktop app or `claude` in a terminal). `CLAUDE.md` loads automatically and points Claude to the skill.
@@ -41,7 +45,8 @@ The engine files stay the same for every story: `lib.py`, the character rig in `
 skills/roblox-story-short/SKILL.md   the workflow + hard rules Claude follows
 docs/        SCRIPT_RULES, STYLE_GUIDE (measured from top channels), RENDER_AND_QUALITY, ROBLOX_ASSETS, BRANDING
 pipeline/    all code (+ procedural env textures, face/clothing ID lists)
-examples/the_last_laugh/   approved script, word timings, cut list, thumbnail, upload info
+examples/the_last_laugh/   horror example: approved script, word timings, cut list, thumbnail, upload info
+examples/coke_town/        comedy example: same, plus its SFX plan and music sections
 branding/    pizza mascot pfp + banner generator
 ```
 

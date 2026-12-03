@@ -34,6 +34,12 @@ t = np.arange(int(SR * 2.5)) / SR
 f = 55 * np.exp(-t * 0.6); ph = 2 * np.pi * np.cumsum(f) / SR
 save("subhit", np.sin(ph) * np.exp(-t * 1.4) * 0.9 + rng.normal(0, 1, t.size) * np.exp(-t * 25) * 0.3)
 
+# stomach growl (synth): low wobbling rumble 0.9 s (used by examples/coke_town)
+t = np.arange(int(SR * 0.9)) / SR
+f = 70 + 25 * np.sin(2 * np.pi * 7 * t) + 30 * t
+st = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 13 * t)) + rng.normal(0, 0.15, t.size)
+save("stomach", st * np.minimum(1, t / 0.08) * np.minimum(1, (0.9 - t) / 0.25) * 0.8)
+
 # ---------------------------------------------------------------- mix plan: (file, start, volume, extra filter)
 PLAN = [
     ("clock", 4.3, 0.18, "atrim=0:26.8,afade=t=out:st=25.8:d=1"),
@@ -86,6 +92,7 @@ def ts(t):
 def build_subs():
     words = json.load(open(os.path.join(D, "audio", "words.json")))
     for w in words:
+        w["w"] = w["w"].lstrip("_")   # whisper sometimes prefixes a word with "_"
         if w["w"].strip().startswith("11"): w["w"] = w["w"].replace("11", "eleven")
     hdr = """[Script Info]
 ScriptType: v4.00+

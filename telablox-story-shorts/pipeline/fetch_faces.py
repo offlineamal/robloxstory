@@ -22,5 +22,5 @@ for k in ids:
     im = Image.open(f"faces/set/{k}.png").convert("RGBA"); bg = Image.new("RGBA", im.size, (234, 184, 146, 255)); bg.alpha_composite(im)
     t = cv2.cvtColor(np.array(bg.convert("RGB").resize((180, 180))), cv2.COLOR_RGB2BGR)
     cv2.putText(t, k, (4, 175), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 0, 170), 2); tiles.append(t)
-cv2.imwrite("faces/set/preview.jpg", np.vstack([np.hstack(tiles[i:i + 8]) for i in (0, 8)]))
+cv2.imwrite("faces/set/preview.jpg", np.vstack([np.hstack((tiles + [tiles[0] * 0] * 7)[i:i + 8]) for i in range(0, len(tiles), 8)]))
 print("faces ok ->", len(ids))

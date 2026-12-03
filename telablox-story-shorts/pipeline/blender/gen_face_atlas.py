@@ -2,9 +2,10 @@
 import os
 from PIL import Image
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tex')
-# ---------------- face atlas: 4 cols x 4 rows ----------------
+# ---------------- face atlas: 5 cols x 5 rows ----------------
 FACES = ["neutral", "blank", "worried", "terrified", "crying", "shocked", "laughcry", "laughbig",
-         "holding", "twitch", "stern", "smile", "talk", "tremble", "squint", "evilgrin"]
+         "holding", "twitch", "stern", "smile", "talk", "tremble", "squint", "evilgrin",
+         "hearts", "derp", "tongue", "smug", "kawaii", "grin", "cheeky", "dizzy", "zany"]
 src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "faces", "set")
 CELL = 512
 def clean_face(im):
@@ -19,8 +20,8 @@ def clean_face(im):
         grown = fill.filter(ImageFilter.MaxFilter(3)); fill = Image.composite(fill, grown, solid)
         solid = solid.filter(ImageFilter.MaxFilter(3))
     out = fill.convert("RGBA"); out.putalpha(a); return out
-fa = Image.new("RGBA", (CELL * 4, CELL * 4), (0, 0, 0, 0))
+fa = Image.new("RGBA", (CELL * 5, CELL * 5), (0, 0, 0, 0))
 for i, f in enumerate(FACES):
-    fa.paste(clean_face(Image.open(os.path.join(src, f + ".png"))), ((i % 4) * CELL, (i // 4) * CELL))
+    fa.paste(clean_face(Image.open(os.path.join(src, f + ".png"))), ((i % 5) * CELL, (i // 5) * CELL))
 fa.save(os.path.join(OUT, "faces_atlas.png"))
 print("textures ok")

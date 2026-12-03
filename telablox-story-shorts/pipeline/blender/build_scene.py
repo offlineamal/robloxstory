@@ -8,7 +8,7 @@ t0 = time.time()
 sc = bpy.context.scene
 P, C = sets.build_all()
 cd = bpy.data.cameras.new("Cam"); cam = bpy.data.objects.new("Cam", cd); sc.collection.objects.link(cam); sc.camera = cam
-cd.sensor_fit = "AUTO"; cd.sensor_width = 36; cd.clip_start = 0.1; cd.clip_end = 600
+cd.sensor_fit = "AUTO"; cd.sensor_width = 36; cd.clip_start = 0.2; cd.clip_end = 600
 cd.dof.use_dof = True
 cuts = shots.animate(P, C, cam)
 print("animated in", round(time.time() - t0, 1), "s;", len(cuts), "shots")

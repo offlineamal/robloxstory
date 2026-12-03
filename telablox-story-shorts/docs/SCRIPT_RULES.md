@@ -23,6 +23,17 @@ These come from the user's critique of the first draft, which they graded B+. Ch
 - Cut fast (1.3 s or less) **only** in comedic or violent bursts. Don't default to the reference channels' 1.2 s average.
 - Use each SFX once, as a set piece. Don't play a vine boom on every line.
 
+## Comedy / meme episodes (from "Coke Town")
+The user's first comedy draft came back with "make it funnier". The approved v2 did this:
+- **A joke in almost every beat.** Each fact or rule line gets a punchline twist ("Firefighters spray it on fires. The fires get bigger.").
+- **Facts from a real source, twisted.** Pull 4-5 real facts (from a video the user links: download its subtitles with yt-dlp) and turn each into a visual gag.
+- **A running gag** set up once, brought back, and paid off as the last joke (the tooth fairy's yacht, then a second yacht).
+- **Repeat a phrase as a callback** ("One extra. For flavor." early, then the converted new kid says it).
+- **One meme SFX per punchline**, on the punch word. Comedy is the one place where a fast cut (1.3 s or less) is right.
+- **Deadpan read:** write it as if it's all completely normal and leave a beat before each punch word.
+- Comedy still follows rule / exception / cost: everyone drinks Coke / the new kid brings water / ten cans later he's one of them.
+- Fun, expressive faces only. No creepy decals in a comedy.
+
 ## Loop
 - Make the last line flow back into the first, e.g. "...Still laughing." then "In this town...".
 - No fade-out at the end.

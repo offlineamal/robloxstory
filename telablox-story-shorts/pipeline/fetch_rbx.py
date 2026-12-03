@@ -9,10 +9,15 @@ os.makedirs(RAW, exist_ok=True); os.makedirs(os.path.join(OUT, "clothes"), exist
 
 ACC = {  # character -> accessory asset ids (all creator: Roblox)
     "Narrator": [376548738], "Dad": [62743701], "Mom": [62724852], "Sister": [48474294],
-    "Grandpa": [62690529],
+    "Grandpa": [62690529], "Grandma": [81688919, 12520031], "NewKid": [30332157],
+    "Principal": [12270145, 22151904], "LunchLady": [80922251], "Fairy": [280658331, 3798251754],
+    "Kid1": [23636507], "Kid2": [185893592], "Kid3": [65941324],
 }
 CLOTHES = {"Narrator": (398633584, 382538503), "Dad": (398635081, 129458426), "Mom": (398634295, 398634487),
-           "Sister": (855773575, 144076512), "Grandpa": (667687733, 667684668)}
+           "Sister": (855773575, 144076512), "Grandpa": (667687733, 667684668),
+           "Grandma": (4047886060, 667684668), "NewKid": (855778084, 855780360), "Principal": (607785314, 129459077),
+           "LunchLady": (424456640, 382537569), "Fairy": (7551987362, 855782253),
+           "Kid1": (382538059, 382537806), "Kid2": (382537085, 398633812), "Kid3": (855768342, 855780360)}
 HEAD_ATT = {"HairAttachment": (0, 0.6, 0), "HatAttachment": (0, 0.6, 0), "FaceFrontAttachment": (0, 0, -0.6),
             "FaceCenterAttachment": (0, 0, 0)}
 

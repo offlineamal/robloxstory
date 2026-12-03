@@ -62,5 +62,32 @@
  "evilgrin": {
   "decal_id": 1822114137,
   "transparent_frac": 0.82
+ },
+ "hearts": {
+  "decal_id": 1918148243
+ },
+ "derp": {
+  "decal_id": 2051185784
+ },
+ "tongue": {
+  "decal_id": 2020556014
+ },
+ "smug": {
+  "decal_id": 1926521417
+ },
+ "kawaii": {
+  "decal_id": 4589525428
+ },
+ "grin": {
+  "decal_id": 6026601365
+ },
+ "cheeky": {
+  "decal_id": 1912572335
+ },
+ "dizzy": {
+  "decal_id": 2051253518
+ },
+ "zany": {
+  "decal_id": 1918168616
  }
 }

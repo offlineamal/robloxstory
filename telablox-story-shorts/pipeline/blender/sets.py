@@ -5,7 +5,8 @@ from lib import *
 
 D = os.path.dirname(os.path.abspath(__file__)); TEX = os.path.join(D, "tex")
 FACES = ["neutral", "blank", "worried", "terrified", "crying", "shocked", "laughcry", "laughbig",
-         "holding", "twitch", "stern", "smile", "talk", "tremble", "squint", "evilgrin"]
+         "holding", "twitch", "stern", "smile", "talk", "tremble", "squint", "evilgrin",
+         "hearts", "derp", "tongue", "smug", "kawaii", "grin", "cheeky", "dizzy", "zany"]
 SKIN = (234, 184, 146)
 PI = math.pi
 def T(f): return os.path.join(TEX, f)
@@ -56,7 +57,7 @@ def face_decal(name, coll):
 def face_mat(name):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     uv = nt.nodes.new("ShaderNodeUVMap"); mp = nt.nodes.new("ShaderNodeMapping"); mp.name = "Mapping"
-    mp.inputs["Scale"].default_value = (0.25, 0.25, 1)
+    mp.inputs["Scale"].default_value = (0.2, 0.2, 1)
     tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(T("faces_atlas.png"), check_existing=True)
     tx.interpolation = "Linear"; tx.extension = "CLIP"
     nt.links.new(uv.outputs["UV"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], tx.inputs["Vector"])
@@ -69,8 +70,8 @@ def face_mat(name):
     return m
 
 def face_offset(face):
-    i = FACES.index(face); col, row = i % 4, i // 4
-    return (col * 0.25, (3 - row) * 0.25)
+    i = FACES.index(face); col, row = i % 5, i // 5
+    return (col * 0.2, (4 - row) * 0.2)
 
 def fork(name, parent, coll, color=(60, 130, 235)):
     m = mat("Rubber_" + name, color, 0.85)

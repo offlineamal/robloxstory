@@ -25,9 +25,22 @@ These settings give **about 1.4 s per frame, roughly 55 min for 2310 frames**. T
 ## Final encode (`make_video.sh`)
 - **No grain or `noise` filter.** The user found it cheap-looking and wants it "smooth and perfect".
 - Soft glow: split the video, scale it down, apply gblur σ6, scale it back up, then screen-blend it at 0.35.
+- **Blend in RGB, not YUV.** Put `format=gbrp` before the `split` and `format=yuv420p` after the `blend`. Screen-blending the U/V planes of a YUV video shifts the whole picture pink/magenta (it happened on Coke Town).
 - Light vignette (PI/6).
 - Grade each section with `eq`/`colorbalance`, timed to the story's turns.
 - Encode: libx264 `-preset slow -crf 15 -tune animation`, yuv420p, AAC 192k, faststart.
+
+## When the GPU driver gets stuck
+- Symptom: `render.ps1` prints `blender exited ... resuming` on every try, and `render.log` ends with `EXCEPTION_ACCESS_VIOLATION` right after "Start rendering", always on the same frame.
+- Test: `blender -b --factory-startup --python-expr "..."` rendering the default cube. If that crashes too, the driver is wedged and nothing in the scene is wrong.
+- Fix: the user restarts the PC (or presses Win+Ctrl+Shift+B to reset the driver). Then re-run `render.ps1`: finished frames are skipped, so it carries on from the crash.
+- Never re-assemble the video until the frame count matches the expected total. A half-rendered frame folder still makes a full-length mp4 with the audio.
+
+## Geometry rules (from the Coke Town review)
+- **No coplanar surfaces.** Two faces at (nearly) the same height flicker against each other (z-fighting), worst on far shots. Keep at least 0.1 between any two floors that overlap: the grass top sits at -0.1, set floors at 0, the sea at -0.06 and only where no other set stands. Overlapping paths and sidewalks must differ in height too. Camera `clip_start` is 0.2.
+- **Give characters room.** An R6 character with arms is about 4 studs wide. Seat or stand people at least 4.2 apart side by side. To make two people huddle or whisper, turn them toward each other (rz ±0.45); never slide their bodies into each other.
+- **Check the line of sight.** A chair back, a tree or another character between the camera and the subject ruins the shot. Move the actors or raise the camera rather than hoping it reads.
+- **Fire:** use `fx.flame` (animated shader sheets + smoke). Solid emissive cones look fake, and strong red emission turns pink or white under AgX.
 
 ## Faces and decals
 - Face decals **cast no shadows** (`visible_shadow = False`). With shadows on, they smeared brown halos.
@@ -40,3 +53,7 @@ Render one frame per shot with `render_test.py`, plus a few seconds of motion on
 - Faces not readable at phone size, or turned away.
 - Props in the wrong place (e.g. teeth on a plate must be ivory, narrow and visible against a dark mouth cavity).
 - Fast jitter on calm shots. These shots should only drift slowly.
+- Flickering floors or walls (z-fighting): look at the far ground in every wide shot.
+- Characters overlapping each other, especially seated rows and huddles.
+- Anything (furniture, trees, other people) blocking the subject.
+- Effects (fire, glow, water) at their biggest moment, not only at the start of the shot.
