@@ -8,7 +8,8 @@ strong red/orange emission washes out to pink/white.
 Usage (in a sets file):   from fx import flame
     fires = [flame("fire0", (x, y, z), 1.0), ...]   # each is an empty; animate its scale to grow / flicker / hide
     # e.g. per frame: scale = (0.7*grow, 0.7*grow, 0.7*grow*(1 + 0.12*noise1(t*3, i))), or (0,0,0) when off
-Pair it with an orange point light (soft_size <= 0.3) whose energy flickers with the same noise.
+Pair it with an orange point light (soft_size <= 0.3, shadow=False) whose energy flickers gently.
+Keep that light's shadows OFF: with shadows it overflowed the shadow pool and strobed the scene every other frame.
 """
 import bpy, bmesh, random, math
 from lib import link, empty, srgb

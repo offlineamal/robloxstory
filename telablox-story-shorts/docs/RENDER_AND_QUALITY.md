@@ -40,6 +40,7 @@ These settings give **about 1.4 s per frame, roughly 55 min for 2310 frames**. T
 - **No coplanar surfaces.** Two faces at (nearly) the same height flicker against each other (z-fighting), worst on far shots. Keep at least 0.1 between any two floors that overlap: the grass top sits at -0.1, set floors at 0, the sea at -0.06 and only where no other set stands. Overlapping paths and sidewalks must differ in height too. Camera `clip_start` is 0.2.
 - **Give characters room.** An R6 character with arms is about 4 studs wide. Seat or stand people at least 4.2 apart side by side. To make two people huddle or whisper, turn them toward each other (rz ±0.45); never slide their bodies into each other.
 - **Check the line of sight.** A chair back, a tree or another character between the camera and the subject ruins the shot. Move the actors or raise the camera rather than hoping it reads.
+- **Effect lights cast no shadows.** The fire's point light with shadows on overflowed the shadow pool, and the sun's shadows then dropped out on every other frame: a fast bright/dark strobe that single test frames never show. Pass `shadow=False` to `light()` for fire, glow and other effect lights. To catch strobing, render a short run with `-a` (not single frames) and compare the mean brightness of neighbouring frames.
 - **Fire:** use `fx.flame` (animated shader sheets + smoke). Solid emissive cones look fake, and strong red emission turns pink or white under AgX.
 
 ## Faces and decals

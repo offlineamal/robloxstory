@@ -123,7 +123,7 @@ def build_town_extras(P):
     cola = mat("ColaSpray", (90, 40, 16), 0.1)
     P["spray"] = [sphere(f"spray{i}", 0.22, (0, 0, -500), material=cola, seg=8, rings=4) for i in range(26)]
     P["flames"] = [flame(f"fire{i}", loc, s) for i, (loc, s) in enumerate((((-27.3, 8.0, 4.6), 0.9), ((-40.7, 8.0, 4.6), 0.8), ((-34, 8.2, 0.0), 1.0), ((-31, 2, 12.5), 1.3), ((-37, 2, 12.5), 1.2)))]
-    P["fire"] = light("fireL", "POINT", (-34, 12, 6), 0, (255, 120, 40), 0.3, cutoff=40)
+    P["fire"] = light("fireL", "POINT", (-34, 12, 6), 0, (255, 120, 40), 0.3, cutoff=40, shadow=False)  # no shadow map: it overflowed the pool and strobed the sun shadows
 
 # ================================================================ backyard pool (0,-40)
 def build_pool(P):
